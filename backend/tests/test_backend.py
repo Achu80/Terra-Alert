@@ -5,8 +5,8 @@ Quick test script to check if backend can start
 import sys
 import os
 
-# Add backend to path
-sys.path.insert(0, os.path.dirname(__file__))
+# Add backend/ (parent of tests/) to path so imports like `routes.*` resolve
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 print("Testing backend imports...")
 
