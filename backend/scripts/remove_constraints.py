@@ -3,8 +3,13 @@ Remove foreign key constraints from Supabase tables
 Run this if you can't access Supabase dashboard
 """
 
-from database.supabase_client import get_supabase
+import os
 import sys
+
+# Add backend/ (parent of scripts/) to path so `database.*` resolves
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from database.supabase_client import get_supabase
 
 def remove_constraints():
     """Remove foreign key constraints via Python"""
@@ -46,7 +51,7 @@ def remove_constraints():
         print("\n" + "=" * 60)
         print("✅ Success! Constraints removed.")
         print("=" * 60)
-        print("\nNow run: python test_prediction_storage.py")
+        print("\nNow run: python tests/test_prediction_storage.py")
         return True
         
     except Exception as e:

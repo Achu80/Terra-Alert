@@ -3,8 +3,14 @@ Test script to verify prediction storage to Supabase
 Run this to test if predictions are being saved correctly
 """
 
-from database.repositories import RiskHistoryRepository
+import os
+import sys
 from datetime import datetime
+
+# Add backend/ (parent of tests/) to path so `database.*` resolves
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from database.repositories import RiskHistoryRepository
 
 def test_prediction_storage():
     """Test saving and retrieving predictions"""

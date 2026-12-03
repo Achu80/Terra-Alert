@@ -1,5 +1,11 @@
+import os
+import sys
+
 from dotenv import load_dotenv
 load_dotenv()
+
+# Add backend/ (parent of scripts/) to path so `services.*` resolves
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from services.alert_service import AlertService
 

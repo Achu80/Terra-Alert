@@ -1,6 +1,6 @@
 @echo off
 echo Installing react-router-dom...
-cd /d "%~dp0"
+cd /d "%~dp0.."
 npm install react-router-dom
 echo.
 echo Installation complete!

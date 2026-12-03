@@ -19,7 +19,7 @@ class AlertService:
         self.account_sid = os.getenv('TWILIO_ACCOUNT_SID')
         self.auth_token = os.getenv('TWILIO_AUTH_TOKEN')
         self.from_number = os.getenv('TWILIO_PHONE_NUMBER')
-        # Admin / test number. Used by test_twilio.py, and as the only recipient
+        # Admin / test number. Used by scripts/test_twilio.py, and as the only recipient
         # if the subscribers database is unreachable.
         self.alert_number = os.getenv('ALERT_PHONE_NUMBER')
         # Don't text the same person about the same place again within this many hours
